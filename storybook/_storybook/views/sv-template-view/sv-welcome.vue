@@ -11,6 +11,11 @@
       </h1>
     </div>
     <div class="welcome__info">
+      <p class="welcome__mirror-notice">
+        Unofficial mirror of the Carbon Components Vue 2 Storybook, kept by NethServer for reference. The Vue 2
+        library is archived and no longer maintained. The official project is
+        <a href="https://github.com/carbon-design-system/carbon-components-vue">carbon-components-vue</a>.
+      </p>
       <div class="bx--row">
         <div class="bx--no-gutter-md--left bx--col-md-4 bx--col-lg-4">
           <a class="welcome__card" href="https://github.com/carbon-design-system/carbon-components-vue">
@@ -267,6 +272,18 @@ export default {
 
 .welcome__info {
   padding: 1rem;
+}
+
+.welcome__mirror-notice {
+  max-width: 48rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-left: 3px solid #f1c21b;
+  background-color: #262626;
+
+  a {
+    color: #78a9ff;
+  }
 }
 
 .welcome__card {

@@ -1,15 +1,9 @@
 name: Deploy Storybook
 
+# Unofficial mirror of the Carbon Components Vue 2 Storybook, removed upstream
+# in carbon-design-system/carbon-components-vue@4c0bec7. Run it by hand only.
 on:
   workflow_dispatch:
-  # push:
-  #   tags:
-  #     # Matches tags that have the shape `vX.Y.Z`. Reference:
-  #     # https://help.github.com/en/articles/workflow-syntax-for-github-actions#onpushpull_requesttagsbranches
-  #     - 'v[0-9]+.[0-9]+.[0-9]+'
-  #     # Ignore tags that use a preid after `vX.Y.Z`, for example: vX.Y.Z-alpha.0
-  #     # https://help.github.com/en/articles/workflow-syntax-for-github-actions#example-using-positive-and-negative-patterns
-  #     - '!v[0-9]+.[0-9]+.[0-9]+-*'
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -26,36 +20,22 @@ jobs:
   build-storybook:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+      - name: Use Node.js 16
+        # Vue 2 Storybook dependencies do not build on Node.js 22+
+        uses: actions/setup-node@v4
         with:
-          ref: main
-      - name: Use Node.js 16.x
-        uses: actions/setup-node@v3
-        with:
-          node-version: '16.x'
-      - name: Install dependencies from our offline mirror
-        run: yarn install --offline
-      - name: Build Vue 2 storybook
+          node-version: 16.20.2
+      - name: Install dependencies from the offline mirror
+        run: yarn install --offline --ignore-engines --frozen-lockfile
+      - name: Build Vue 2 Storybook
         run: |
-          yarn build:storybook --quiet
-      - name: Switch to Vue 3 branch
-        uses: actions/checkout@v3
-        with:
-          ref: vNext
-          clean: false
-          path: vNext
-      - name: Install vNext dependencies
-        run: |
-          cd ${GITHUB_WORKSPACE}/vNext/storybook
-          yarn install
-      - name: Build Vue 3 storybook
-        run: |
-          cd ${GITHUB_WORKSPACE}/vNext/storybook
-          yarn build-storybook --quiet --output-dir ${GITHUB_WORKSPACE}/storybook/storybook-static/vue3
+          yarn info @carbon/vue --json > package-info.jsonl
+          npx vue-cli-service storybook:build -c storybook/.storybook --quiet --output-dir storybook/storybook-static
       - name: Setup Pages
-        uses: actions/configure-pages@v3
+        uses: actions/configure-pages@v5
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v1
+        uses: actions/upload-pages-artifact@v3
         with:
           path: 'storybook/storybook-static'
 
@@ -69,4 +49,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v1
+        uses: actions/deploy-pages@v4
