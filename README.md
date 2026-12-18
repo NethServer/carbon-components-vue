@@ -23,7 +23,7 @@
 
 ## Carbon Vue library - A Carbon Community Project
 
-The [library](http://vue.carbondesignsystem.com/) provides front-end developers & engineers a collection of reusable Vue components to build websites and user interfaces. Adopting the library enables developers to use consistent markup, styles, and behavior in prototype and production work.
+The [library](https://nethserver.github.io/carbon-components-vue/) provides front-end developers & engineers a collection of reusable Vue components to build websites and user interfaces. Adopting the library enables developers to use consistent markup, styles, and behavior in prototype and production work.
 
 ## Community Contributions Needed
 
@@ -47,7 +47,7 @@ A library of the Carbon core components
 
 ### List of available components
 
-View available Vue Components [here](http://vue.carbondesignsystem.com). Usage information is available in the notes provided with each story.
+View available Vue Components [here](https://nethserver.github.io/carbon-components-vue/). Usage information is available in the notes provided with each story.
 
 ## Building and publishing
 

@@ -29,9 +29,7 @@ jobs:
       - name: Install dependencies from the offline mirror
         run: yarn install --offline --ignore-engines --frozen-lockfile
       - name: Build Vue 2 Storybook
-        run: |
-          yarn info @carbon/vue --json > package-info.jsonl
-          npx vue-cli-service storybook:build -c storybook/.storybook --quiet --output-dir storybook/storybook-static
+        run: npx vue-cli-service storybook:build -c storybook/.storybook --quiet --output-dir storybook/storybook-static
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

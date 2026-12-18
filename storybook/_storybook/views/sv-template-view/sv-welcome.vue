@@ -12,8 +12,8 @@
     </div>
     <div class="welcome__info">
       <p class="welcome__mirror-notice">
-        Unofficial mirror of the Carbon Components Vue 2 Storybook, kept by NethServer for reference. The Vue 2
-        library is archived and no longer maintained. The official project is
+        Unofficial mirror of the Carbon Components Vue 2 Storybook, kept by NethServer for reference. The Vue 2 library
+        is archived and no longer maintained. The official project is
         <a href="https://github.com/carbon-design-system/carbon-components-vue">carbon-components-vue</a>.
       </p>
       <div class="bx--row">
@@ -40,64 +40,6 @@
                         fill-rule="evenodd"
                         d="M16 2a14 14 0 0 0-4.43 27.28c.7.13 1-.3 1-.67v-2.38c-3.89.84-4.71-1.88-4.71-1.88a3.71 3.71 0 0 0-1.62-2.05c-1.27-.86.1-.85.1-.85a2.94 2.94 0 0 1 2.14 1.45 3 3 0 0 0 4.08 1.16 2.93 2.93 0 0 1 .88-1.87c-3.1-.36-6.37-1.56-6.37-6.92a5.4 5.4 0 0 1 1.44-3.76 5 5 0 0 1 .14-3.7s1.17-.38 3.85 1.43a13.3 13.3 0 0 1 7 0c2.67-1.81 3.84-1.43 3.84-1.43a5 5 0 0 1 .14 3.7 5.4 5.4 0 0 1 1.44 3.76c0 5.38-3.27 6.56-6.39 6.91a3.33 3.33 0 0 1 .95 2.59v3.84c0 .46.25.81 1 .67A14 14 0 0 0 16 2z"
                       ></path>
-                    </svg>
-                  </div>
-
-                  <div class="welcome__card-icon">
-                    <svg
-                      focusable="false"
-                      preserveAspectRatio="xMidYMid meet"
-                      aria-label="Open resource"
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="20"
-                      height="20"
-                      viewBox="0 0 20 20"
-                      role="img"
-                    >
-                      <path fill="white" d="M11.8 2.8l-1 1 5.4 5.5H1v1.4h15.2l-5.4 5.5 1 1L19 10z" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="bx--no-gutter-md--left bx--col-md-4 bx--col-lg-4">
-          <a class="welcome__card" :href="vue2Url">
-            <div class="bx--aspect-ratio bx--aspect-ratio--2x1">
-              <div class="bx--aspect-ratio--object">
-                <div class="welcome__card-content">
-                  <h4>Versions</h4>
-                  <div class="welcome__card-icon">
-                    <svg
-                      focusable="false"
-                      preserveAspectRatio="xMidYMid meet"
-                      aria-label="Open resource"
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="20"
-                      height="20"
-                      viewBox="0 0 20 20"
-                      role="img"
-                    >
-                      <path fill="white" d="M11.8 2.8l-1 1 5.4 5.5H1v1.4h15.2l-5.4 5.5 1 1L19 10z" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="bx--no-gutter-md--left bx--col-md-4 bx--col-lg-4">
-          <a class="welcome__card" :href="vue3Url">
-            <div class="bx--aspect-ratio bx--aspect-ratio--2x1">
-              <div class="bx--aspect-ratio--object">
-                <div class="welcome__card-content">
-                  <h5>Take a look at our</h5>
-                  <h4>Vue 3 version</h4>
-                  <div class="welcome__card-image">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196.32 170.02">
-                      <path fill="#42b883" d="M120.83 0L98.16 39.26 75.49 0H0l98.16 170.02L196.32 0h-75.49z" />
-                      <path fill="#35495e" d="M120.83 0L98.16 39.26 75.49 0H39.26l58.9 102.01L157.06 0h-36.23z" />
                     </svg>
                   </div>
 
@@ -166,15 +108,7 @@
               >GitHub.</a
             >
           </p>
-          <ul v-if="hasPackageInfo">
-            <li>{{ packageName }} latest version: {{ packageLatest }}</li>
-            <li v-for="(version, tag) of packageOtherTags" :key="tag">
-              {{ packageName }} {{ tag }} version: {{ version }}
-            </li>
-          </ul>
-          <p>
-            <span v-if="hasPackageInfo">Last updated {{ packageUpdated }} <br /></span>Copyright © 2019 IBM
-          </p>
+          <p>Copyright © 2019 IBM</p>
         </div>
       </div>
       <div class="bx--row">
@@ -193,44 +127,8 @@
 </template>
 
 <script>
-import packageInfoRaw from '../../../../package-info';
-const packageInfo = Object.values(packageInfoRaw).reduce((acc, line) => (line.type === 'inspect' ? line : acc), 0);
-
 export default {
   name: 'SvWelcome',
-  computed: {
-    hasPackageInfo() {
-      return !!packageInfo;
-    },
-    packageName() {
-      return packageInfo.data.name;
-    },
-    packageLatest() {
-      return packageInfo.data['dist-tags'].latest;
-    },
-    packageOtherTags() {
-      const { latest, ...others } = packageInfo.data['dist-tags'];
-      return others;
-    },
-    packageUpdated() {
-      return new Date(packageInfo.data.time.modified).toLocaleDateString(undefined, {
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric',
-      });
-    },
-    prefix() {
-      const currentLocation = window.location;
-      if (currentLocation.pathname.includes('/carbon-components-vue/')) return '/carbon-components-vue';
-      return '';
-    },
-    vue3Url() {
-      return `${this.prefix}/`;
-    },
-    vue2Url() {
-      return `${this.prefix}/vue2/?path=/story/versions--default`;
-    },
-  },
 };
 </script>
 
