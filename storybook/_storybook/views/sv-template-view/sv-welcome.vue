@@ -18,6 +18,33 @@
       </p>
       <div class="bx--row">
         <div class="bx--no-gutter-md--left bx--col-md-4 bx--col-lg-4">
+          <!-- Opening a story expands Components in the sidebar -->
+          <a class="welcome__card" href="./?path=/story/components-cvaccordion--default">
+            <div class="bx--aspect-ratio bx--aspect-ratio--2x1">
+              <div class="bx--aspect-ratio--object">
+                <div class="welcome__card-content">
+                  <h5>Browse</h5>
+                  <h4>the components</h4>
+                  <div class="welcome__card-icon">
+                    <svg
+                      focusable="false"
+                      preserveAspectRatio="xMidYMid meet"
+                      aria-label="Open resource"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      role="img"
+                    >
+                      <path fill="white" d="M11.8 2.8l-1 1 5.4 5.5H1v1.4h15.2l-5.4 5.5 1 1L19 10z" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="bx--no-gutter-md--left bx--col-md-4 bx--col-lg-4">
           <a class="welcome__card" href="https://github.com/carbon-design-system/carbon-components-vue">
             <div class="bx--aspect-ratio bx--aspect-ratio--2x1">
               <div class="bx--aspect-ratio--object">
