@@ -1,5 +1,8 @@
 # carbon-components-vue
 
+> [!IMPORTANT]
+> **Unofficial mirror.** This fork publishes the Carbon Components Vue 2 Storybook at https://nethserver.github.io/carbon-components-vue/, because the upstream project stopped publishing it (carbon-design-system/carbon-components-vue@4c0bec7). NethServer keeps it for reference only. The Vue 2 library is archived and no longer maintained. The official project is [carbon-design-system/carbon-components-vue](https://github.com/carbon-design-system/carbon-components-vue).
+
 <p align="center">
   <a href="https://github.com/carbon-design-system/carbon/blob/master/LICENSE">
     <img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Carbon is released under the Apache-2.0 license" />
